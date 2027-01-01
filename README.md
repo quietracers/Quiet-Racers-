@@ -21,3 +21,11 @@ Node 20 or newer: `npm ci --omit=dev`, then `SUPABASE_URL=... SUPABASE_KEY=... n
 
 ## Tests
 `node test.mjs <url> <anon key> <control url>` against a local copy of the database. With `WRANGLER=/path/to/wrangler` in front, the same tests run against the Cloudflare version.
+
+## Races and traffic (version 4, game 3.2 and later)
+- Two players of the same room: invitation (30 s), grid, 5 s countdown on the server's clock, race, result. Drag Race: empty road. Traffic Race: the traffic follows from a seed and the clock, so it is the same in both games without being sent.
+- The server decides who wins: it refuses movement before the start, more distance than a car can cover since the start, jumps and impossible times. Before the start a lost player ends the race without a winner, afterwards the other one wins.
+- Racers see only each other; the others do not see them meanwhile.
+- On the public servers the traffic is what most players choose; in a room its owner decides.
+- No message of this server gives anybody coins or points. Games older than 3.2 (version 3) are told to update.
+- Settings for tests: `ASK` `GRID` `GONE` `REST` `CALM` in milliseconds.
