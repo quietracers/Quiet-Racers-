@@ -1,7 +1,0 @@
-services:
-  - type: web
-    name: quiet-racers
-    runtime: docker
-    plan: free
-    region: singapore
-    healthCheckPath: /health
