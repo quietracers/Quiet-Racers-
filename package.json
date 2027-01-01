@@ -1,0 +1,1 @@
+{"name":"quiet-racers-server","version":"3.0.0","private":true,"type":"module","main":"index.mjs","scripts":{"start":"node index.mjs"},"engines":{"node":">=20"},"dependencies":{"ws":"8.23.4"}}
